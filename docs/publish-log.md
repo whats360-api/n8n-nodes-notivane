@@ -1,9 +1,5 @@
 # Publish log
 
-## قواعد ثابتة / Standing rules
-
-- **قائمة فحص الجودة إلزامية قبل أي نشر أو تعديل.** أي نشر أو تعديل في المستودع يعدّي على [docs/quality-checklist.md](quality-checklist.md) بند بند، والدليل يتسجل مع النشر. أُضيفت 2026-12-16. / **The quality checklist is mandatory before any publish or change.** Every publish or change must pass [docs/quality-checklist.md](quality-checklist.md) gate by gate, with the evidence recorded alongside the publish. Added 2026-12-16.
-
 ## n8n community node
 
 | Field | Value |
