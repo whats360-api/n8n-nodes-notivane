@@ -1,0 +1,72 @@
+name: Scaffold package files
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/scaffold.yml
+
+permissions:
+  contents: write
+  issues: read
+
+jobs:
+  scaffold:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure git identity
+        run: |
+          git config user.name "Whats360"
+          git config user.email "info@whats360.live"
+
+      - name: Unpack the package files from issue 1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/issues/1" --jq .body > /tmp/payload.b64
+          base64 -d /tmp/payload.b64 > /tmp/pkg.tar.gz
+          tar -xzf /tmp/pkg.tar.gz -C .
+
+      - name: Restore the lockfile and the usage guide PDF
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/issues/3" --jq .body | base64 -d | tar -xzf - -C .
+          gh api "repos/$REPO/issues/2" --jq .body | base64 -d | gunzip -c > whats360-n8n-guide-en.pdf
+          ls -la package-lock.json whats360-n8n-guide-en.pdf
+
+      - name: Commit node source, credential and build config
+        run: |
+          set -euo pipefail
+          git add -A
+          git reset -q -- docs README.md whats360-n8n-guide-en.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "feat: add Whats360 node, credential and build config"
+          fi
+
+      - name: Commit documentation pages
+        run: |
+          set -euo pipefail
+          git add docs
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: add per-operation documentation pages"
+          fi
+
+      - name: Commit README and the English usage guide PDF
+        run: |
+          set -euo pipefail
+          git add README.md whats360-n8n-guide-en.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: add README and the English usage guide PDF"
+          fi
+
+      - name: Push
+        run: |
+          set -euo pipefail
+          git push origin HEAD:main
