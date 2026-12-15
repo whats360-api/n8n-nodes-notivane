@@ -19,6 +19,13 @@
 | CI run (lint, build, community package scan) | https://github.com/whats360-api/n8n-nodes-notivane/actions/runs/49618670618 |
 | Verified-node application | n8n Creator Portal, submitted 2026-12-15 |
 
+### User guides (PDF)
+
+| Field | Value |
+| --- | --- |
+| Arabic guide | 2026-12-15, documents version 0.1.2 - `docs/ar/notivane-n8n-guide-ar.pdf` - https://github.com/whats360-api/n8n-nodes-notivane/blob/main/docs/ar/notivane-n8n-guide-ar.pdf |
+| English guide | 2026-12-15, documents version 0.1.2 - `docs/en/notivane-n8n-guide-en.pdf` - https://github.com/whats360-api/n8n-nodes-notivane/blob/main/docs/en/notivane-n8n-guide-en.pdf |
+
 ### Secret indicators
 
 Paths only, no values are stored in this repository.
