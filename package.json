@@ -1,0 +1,54 @@
+{
+	"name": "n8n-nodes-whats360",
+	"version": "0.1.0",
+	"description": "n8n community node for Whats360: send WhatsApp messages, manage devices and receive WhatsApp events",
+	"license": "MIT",
+	"homepage": "https://whats360.live",
+	"keywords": [
+		"n8n-community-node-package",
+		"whats360",
+		"whatsapp",
+		"whatsapp api"
+	],
+	"author": {
+		"name": "Whats360",
+		"email": "info@whats360.live"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/whats360-api/n8n-nodes-whats360.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/Whats360Api.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Whats360/Whats360.node.js",
+			"dist/nodes/Whats360/Whats360Trigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "21.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
