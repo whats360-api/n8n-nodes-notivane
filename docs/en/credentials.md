@@ -4,14 +4,14 @@
 
 | Field | Where it comes from |
 | --- | --- |
-| Access Token | Whats360 dashboard, developer area, **Set Token** |
-| Default Device ID | Whats360 dashboard, **Devices** page, the `instance_id` of the WhatsApp number |
+| Access Token | Notivane dashboard, developer area, **Set Token** |
+| Default Device ID | Notivane dashboard, **Devices** page, the `instance_id` of the WhatsApp number |
 
 The token is shown once when you create it. Store it before you leave the page.
 
 ## Create the credential in n8n
 
-1. Open any Whats360 node and select **Credential to connect with > Create new credential**.
+1. Open any Notivane node and select **Credential to connect with > Create new credential**.
 2. Paste the token into **Access Token**. The field is masked.
 3. Paste the device ID into **Default Device ID**. This is optional, but without it every message and device operation fails with a message asking for a device ID.
 4. Select **Save**. n8n runs the credential test immediately.

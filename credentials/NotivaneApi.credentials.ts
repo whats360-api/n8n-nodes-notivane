@@ -6,14 +6,14 @@ import type {
 	INodeProperties,
 } from 'n8n-workflow';
 
-export class Whats360Api implements ICredentialType {
-	name = 'whats360Api';
+export class NotivaneApi implements ICredentialType {
+	name = 'notivaneApi';
 
-	displayName = 'Whats360 API';
+	displayName = 'Notivane API';
 
-	icon: Icon = { light: 'file:../icons/whats360.svg', dark: 'file:../icons/whats360.dark.svg' };
+	icon: Icon = { light: 'file:../icons/notivane.svg', dark: 'file:../icons/notivane.dark.svg' };
 
-	documentationUrl = 'https://github.com/whats360-api/n8n-nodes-whats360#credentials';
+	documentationUrl = 'https://github.com/whats360-api/n8n-nodes-notivane#credentials';
 
 	properties: INodeProperties[] = [
 		{
@@ -24,7 +24,7 @@ export class Whats360Api implements ICredentialType {
 			default: '',
 			required: true,
 			description:
-				'API token from the Whats360 dashboard. Open the developer area and select Set Token to copy it.',
+				'API token from the Notivane dashboard. Open the developer area and select Set Token to copy it.',
 		},
 		{
 			displayName: 'Default Device ID',
@@ -32,7 +32,7 @@ export class Whats360Api implements ICredentialType {
 			type: 'string',
 			default: '',
 			description:
-				'Device ID (instance_id) used when a node operation does not set one. Find it on the Devices page of the Whats360 dashboard.',
+				'Device ID (instance_id) used when a node operation does not set one. Find it on the Devices page of the Notivane dashboard.',
 		},
 	];
 

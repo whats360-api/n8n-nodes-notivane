@@ -12,7 +12,7 @@ import { NodeApiError, NodeConnectionTypes, NodeOperationError } from 'n8n-workf
 
 const BASE_URL = 'https://whats360.live/api/v1';
 
-async function whats360Request(
+async function notivaneRequest(
 	this: IExecuteFunctions,
 	endpoint: string,
 	qs: IDataObject = {},
@@ -35,7 +35,7 @@ async function whats360Request(
 	try {
 		response = (await this.helpers.httpRequestWithAuthentication.call(
 			this,
-			'whats360Api',
+			'notivaneApi',
 			options,
 		)) as IDataObject;
 	} catch (error) {
@@ -45,7 +45,7 @@ async function whats360Request(
 	if (response.success === false) {
 		throw new NodeApiError(
 			this.getNode(),
-			{ message: String(response.error ?? 'Whats360 API request failed') },
+			{ message: String(response.error ?? 'Notivane API request failed') },
 			{ itemIndex, description: String(response.message ?? '') },
 		);
 	}
@@ -62,31 +62,31 @@ function readInstanceId(
 	if (instanceId === '') {
 		throw new NodeOperationError(
 			ctx.getNode(),
-			'No device ID set. Add a Default Device ID to the Whats360 credential, or set Device ID on this operation.',
+			'No device ID set. Add a Default Device ID to the Notivane credential, or set Device ID on this operation.',
 			{ itemIndex },
 		);
 	}
 	return instanceId;
 }
 
-export class Whats360 implements INodeType {
+export class Notivane implements INodeType {
 	description: INodeTypeDescription = {
-		displayName: 'Whats360',
-		name: 'whats360',
-		icon: { light: 'file:whats360.svg', dark: 'file:whats360.dark.svg' },
+		displayName: 'Notivane',
+		name: 'notivane',
+		icon: { light: 'file:notivane.svg', dark: 'file:notivane.dark.svg' },
 		group: ['output'],
 		version: [1],
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'Send WhatsApp messages and manage devices with the Whats360 API',
+		description: 'Send WhatsApp messages and manage devices with the Notivane API',
 		defaults: {
-			name: 'Whats360',
+			name: 'Notivane',
 		},
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
 		usableAsTool: true,
 		credentials: [
 			{
-				name: 'whats360Api',
+				name: 'notivaneApi',
 				required: true,
 			},
 		],
@@ -137,7 +137,7 @@ export class Whats360 implements INodeType {
 						name: 'Send Universal',
 						value: 'sendUniversal',
 						action: 'Call any API endpoint',
-						description: 'Call any Whats360 API endpoint with your own parameters',
+						description: 'Call any Notivane API endpoint with your own parameters',
 					},
 					{
 						name: 'Send Video',
@@ -404,7 +404,7 @@ export class Whats360 implements INodeType {
 	async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
 		const items = this.getInputData();
 		const returnData: INodeExecutionData[] = [];
-		const credentials = await this.getCredentials('whats360Api');
+		const credentials = await this.getCredentials('notivaneApi');
 		const credentialInstanceId =
 			typeof credentials.instanceId === 'string' ? credentials.instanceId : '';
 
@@ -432,7 +432,7 @@ export class Whats360 implements INodeType {
 							body = this.getNodeParameter('body', itemIndex, {}) as IDataObject;
 						}
 						const path = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
-						response = await whats360Request.call(this, path, qs, method, body, itemIndex);
+						response = await notivaneRequest.call(this, path, qs, method, body, itemIndex);
 					} else {
 						const instanceId = readInstanceId(credentialInstanceId, itemIndex, this);
 						const jid = this.getNodeParameter('jid', itemIndex) as string;
@@ -440,7 +440,7 @@ export class Whats360 implements INodeType {
 
 						if (operation === 'sendText') {
 							qs.msg = this.getNodeParameter('message', itemIndex) as string;
-							response = await whats360Request.call(
+							response = await notivaneRequest.call(
 								this,
 								'/send-text',
 								qs,
@@ -462,7 +462,7 @@ export class Whats360 implements INodeType {
 
 							if (operation === 'sendImage') {
 								qs.imageurl = this.getNodeParameter('imageUrl', itemIndex) as string;
-								response = await whats360Request.call(
+								response = await notivaneRequest.call(
 									this,
 									'/send-image',
 									qs,
@@ -472,7 +472,7 @@ export class Whats360 implements INodeType {
 								);
 							} else if (operation === 'sendVideo') {
 								qs.videourl = this.getNodeParameter('videoUrl', itemIndex) as string;
-								response = await whats360Request.call(
+								response = await notivaneRequest.call(
 									this,
 									'/send-video',
 									qs,
@@ -482,7 +482,7 @@ export class Whats360 implements INodeType {
 								);
 							} else if (operation === 'sendAudio') {
 								qs.audiourl = this.getNodeParameter('audioUrl', itemIndex) as string;
-								response = await whats360Request.call(
+								response = await notivaneRequest.call(
 									this,
 									'/send-audio',
 									qs,
@@ -492,7 +492,7 @@ export class Whats360 implements INodeType {
 								);
 							} else if (operation === 'sendDocument') {
 								qs.docurl = this.getNodeParameter('documentUrl', itemIndex) as string;
-								response = await whats360Request.call(
+								response = await notivaneRequest.call(
 									this,
 									'/send-doc',
 									qs,
@@ -510,7 +510,7 @@ export class Whats360 implements INodeType {
 						}
 					}
 				} else if (operation === 'getMany') {
-					response = await whats360Request.call(this, '/instances', {}, 'GET', undefined, itemIndex);
+					response = await notivaneRequest.call(this, '/instances', {}, 'GET', undefined, itemIndex);
 				} else if (operation === 'create') {
 					const qs: IDataObject = {
 						id: this.getNodeParameter('newInstanceId', itemIndex) as string,
@@ -525,7 +525,7 @@ export class Whats360 implements INodeType {
 					if (name !== '') {
 						qs.name = name;
 					}
-					response = await whats360Request.call(
+					response = await notivaneRequest.call(
 						this,
 						'/instances/create',
 						qs,
@@ -536,7 +536,7 @@ export class Whats360 implements INodeType {
 				} else {
 					const instanceId = readInstanceId(credentialInstanceId, itemIndex, this);
 					if (operation === 'getStatus') {
-						response = await whats360Request.call(
+						response = await notivaneRequest.call(
 							this,
 							'/instances/status',
 							{ instance_id: instanceId },
@@ -545,7 +545,7 @@ export class Whats360 implements INodeType {
 							itemIndex,
 						);
 					} else if (operation === 'connect') {
-						response = await whats360Request.call(
+						response = await notivaneRequest.call(
 							this,
 							'/instances/connect',
 							{ instance_id: instanceId },
@@ -554,7 +554,7 @@ export class Whats360 implements INodeType {
 							itemIndex,
 						);
 					} else if (operation === 'disconnect') {
-						response = await whats360Request.call(
+						response = await notivaneRequest.call(
 							this,
 							'/instances/disconnect',
 							{ instance_id: instanceId },
@@ -563,7 +563,7 @@ export class Whats360 implements INodeType {
 							itemIndex,
 						);
 					} else if (operation === 'getQr') {
-						response = await whats360Request.call(
+						response = await notivaneRequest.call(
 							this,
 							'/instances/qr',
 							{ instance_id: instanceId },
@@ -572,7 +572,7 @@ export class Whats360 implements INodeType {
 							itemIndex,
 						);
 					} else if (operation === 'delete') {
-						const apiResponse = await whats360Request.call(
+						const apiResponse = await notivaneRequest.call(
 							this,
 							'/instances/delete',
 							{ instance_id: instanceId },

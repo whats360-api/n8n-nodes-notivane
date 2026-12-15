@@ -1,17 +1,17 @@
 {
-	"node": "n8n-nodes-whats360.whats360",
+	"node": "n8n-nodes-notivane.notivane",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Communication"],
 	"resources": {
 		"credentialDocumentation": [
 			{
-				"url": "https://github.com/whats360-api/n8n-nodes-whats360#credentials"
+				"url": "https://github.com/whats360-api/n8n-nodes-notivane#credentials"
 			}
 		],
 		"primaryDocumentation": [
 			{
-				"url": "https://github.com/whats360-api/n8n-nodes-whats360#readme"
+				"url": "https://github.com/whats360-api/n8n-nodes-notivane#readme"
 			}
 		]
 	}

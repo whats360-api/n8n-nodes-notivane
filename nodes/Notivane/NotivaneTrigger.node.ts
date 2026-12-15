@@ -7,17 +7,17 @@ import type {
 } from 'n8n-workflow';
 import { NodeConnectionTypes } from 'n8n-workflow';
 
-export class Whats360Trigger implements INodeType {
+export class NotivaneTrigger implements INodeType {
 	description: INodeTypeDescription = {
-		displayName: 'Whats360 Trigger',
-		name: 'whats360Trigger',
-		icon: { light: 'file:whats360.svg', dark: 'file:whats360.dark.svg' },
+		displayName: 'Notivane Trigger',
+		name: 'notivaneTrigger',
+		icon: { light: 'file:notivane.svg', dark: 'file:notivane.dark.svg' },
 		group: ['trigger'],
 		version: [1],
-		description: 'Starts a workflow when Whats360 sends a webhook event',
+		description: 'Starts a workflow when Notivane sends a webhook event',
 		subtitle: 'WhatsApp events',
 		defaults: {
-			name: 'Whats360 Trigger',
+			name: 'Notivane Trigger',
 		},
 		inputs: [],
 		outputs: [NodeConnectionTypes.Main],
@@ -32,7 +32,7 @@ export class Whats360Trigger implements INodeType {
 		properties: [
 			{
 				displayName:
-					'Copy this node webhook URL into an outgoing webhook in the Whats360 dashboard. Whats360 posts incoming messages, outgoing messages and send failures here.',
+					'Copy this node webhook URL into an outgoing webhook in the Notivane dashboard. Notivane posts incoming messages, outgoing messages and send failures here.',
 				name: 'notice',
 				type: 'notice',
 				default: '',
@@ -40,9 +40,9 @@ export class Whats360Trigger implements INodeType {
 		],
 	};
 
-	// Whats360 does not expose a public API to register a webhook for you, so the
-	// receive URL is added by hand in the Whats360 dashboard. These methods keep the
-	// node lifecycle honest: nothing is created or deleted on the Whats360 side.
+	// Notivane does not expose a public API to register a webhook for you, so the
+	// receive URL is added by hand in the Notivane dashboard. These methods keep the
+	// node lifecycle honest: nothing is created or deleted on the Notivane side.
 	webhookMethods = {
 		default: {
 			async checkExists(this: IHookFunctions): Promise<boolean> {

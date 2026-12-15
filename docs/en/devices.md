@@ -1,6 +1,6 @@
 # Devices
 
-A device is a WhatsApp number linked to your Whats360 account. Every device has an `instance_id`.
+A device is a WhatsApp number linked to your Notivane account. Every device has an `instance_id`.
 
 ## Operations
 

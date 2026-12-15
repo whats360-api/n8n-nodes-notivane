@@ -32,7 +32,7 @@ Calls `/send-image`, `/send-video`, `/send-audio` and `/send-doc`. Media links m
 
 ## Output
 
-The node returns the `response` object from Whats360 together with `success`. When Whats360 answers with `success: false`, the node fails the item with the API error message instead of returning a silent success.
+The node returns the `response` object from Notivane together with `success`. When Notivane answers with `success: false`, the node fails the item with the API error message instead of returning a silent success.
 
 ## Sending to many people
 

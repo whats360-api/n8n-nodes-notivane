@@ -1,11 +1,11 @@
-# n8n-nodes-whats360
+# n8n-nodes-notivane
 
-An [n8n](https://n8n.io) community node for [Whats360](https://whats360.live), the WhatsApp Business platform for teams: shared inbox, AI bot and bulk campaigns.
+An [n8n](https://n8n.io) community node for [Notivane](https://whats360.live), the WhatsApp Business platform for teams: shared inbox, AI bot and bulk campaigns.
 
 This package adds two nodes:
 
-- **Whats360**: sends text, image, video, audio and document messages, manages WhatsApp devices, and calls any Whats360 API endpoint.
-- **Whats360 Trigger**: starts a workflow when Whats360 posts an incoming message, an outgoing message or a send failure to your webhook URL.
+- **Notivane**: sends text, image, video, audio and document messages, manages WhatsApp devices, and calls any Notivane API endpoint.
+- **Notivane Trigger**: starts a workflow when Notivane posts an incoming message, an outgoing message or a send failure to your webhook URL.
 
 [n8n](https://n8n.io) is a fair-code licensed workflow automation platform.
 
@@ -15,20 +15,20 @@ This package adds two nodes:
 
 1. Open your n8n instance and go to **Settings > Community nodes**.
 2. Select **Install a community node**.
-3. Enter `n8n-nodes-whats360` and confirm.
+3. Enter `n8n-nodes-notivane` and confirm.
 
 ### n8n Cloud
 
-On n8n Cloud, community nodes can only be installed from the nodes panel after n8n has verified the package. Search for **Whats360** in the nodes panel.
+On n8n Cloud, community nodes can only be installed from the nodes panel after n8n has verified the package. Search for **Notivane** in the nodes panel.
 
 ## Credentials
 
 You need an API token and the ID of the WhatsApp device that sends the messages.
 
-1. Sign in to the [Whats360 dashboard](https://whats360.live).
+1. Sign in to the [Notivane dashboard](https://whats360.live).
 2. Open the developer area and select **Set Token** to copy your API token. The token is shown once, so store it safely.
 3. Open the **Devices** page and copy the device ID (`instance_id`) of the WhatsApp number you want to use.
-4. In n8n, create a **Whats360 API** credential and paste both values.
+4. In n8n, create a **Notivane API** credential and paste both values.
    - **Access Token**. the token from step 2.
    - **Default Device ID**. the device ID from step 3. Every node operation uses it unless you set one per operation.
 
@@ -36,7 +36,7 @@ The credential test calls `GET /api/v1/instances`, so a wrong or expired token f
 
 ## Nodes
 
-### Whats360
+### Notivane
 
 **Resource: Message**
 
@@ -47,7 +47,7 @@ The credential test calls `GET /api/v1/instances`, so a wrong or expired token f
 | Send Video | Sends a video from a public URL, with an optional caption |
 | Send Audio | Sends an audio file from a public URL |
 | Send Document | Sends a document from a public URL, with an optional caption |
-| Send Universal | Calls any Whats360 endpoint with your own query parameters and JSON body |
+| Send Universal | Calls any Notivane endpoint with your own query parameters and JSON body |
 
 The chat ID (`jid`) is the WhatsApp ID of the recipient. For a normal number use `<number>@s.whatsapp.net`, for example `201234567890@s.whatsapp.net`.
 
@@ -65,24 +65,24 @@ The chat ID (`jid`) is the WhatsApp ID of the recipient. For a normal number use
 
 `Connect`, `Disconnect` and `Delete` change real device state. Test them on a device you can afford to interrupt.
 
-### Whats360 Trigger
+### Notivane Trigger
 
-Add the trigger node, copy its webhook URL, then create an outgoing webhook in the Whats360 dashboard and paste the URL there. Whats360 posts every message event to that URL.
+Add the trigger node, copy its webhook URL, then create an outgoing webhook in the Notivane dashboard and paste the URL there. Notivane posts every message event to that URL.
 
-The node returns the webhook `body`, `headers` and `query` for each request. The outgoing payload from Whats360 contains `phone`, `sender_name`, `message`, `message_id`, `chat_jid`, `timestamp`, `media_url` and `instance_id`.
+The node returns the webhook `body`, `headers` and `query` for each request. The outgoing payload from Notivane contains `phone`, `sender_name`, `message`, `message_id`, `chat_jid`, `timestamp`, `media_url` and `instance_id`.
 
 ## Example workflows
 
 ### Send an order confirmation
 
 1. **Shopify Trigger**. new order.
-2. **Whats360**. Message: Send Text.
+2. **Notivane**. Message: Send Text.
    - Chat ID: `{{ $json.customer.phone }}@s.whatsapp.net`
    - Message: `Your order #{{ $json.order_number }} is confirmed.`
 
 ### Alert the team on a failed send
 
-1. **Whats360 Trigger**. webhook URL pasted into a Whats360 outgoing webhook.
+1. **Notivane Trigger**. webhook URL pasted into a Notivane outgoing webhook.
 2. **IF**. check the incoming payload for a failed send.
 3. **Slack**. post the message to your support channel.
 
@@ -90,7 +90,7 @@ The node returns the webhook `body`, `headers` and `query` for each request. The
 
 1. **Schedule Trigger**. every morning at 8.
 2. **Google Sheets**. read yesterday's campaign stats.
-3. **Whats360**. Message: Send Document, with the report URL as Document URL.
+3. **Notivane**. Message: Send Document, with the report URL as Document URL.
 
 ## Documentation
 
@@ -100,7 +100,7 @@ The node returns the webhook `body`, `headers` and `query` for each request. The
 | [Credentials](docs/en/credentials.md) | Token, device ID and the credential test |
 | [Send messages](docs/en/send-message.md) | Text, image, video, audio and document messages |
 | [Devices](docs/en/devices.md) | List, create, connect, disconnect and delete devices |
-| [Universal](docs/en/universal.md) | Call any Whats360 endpoint |
+| [Universal](docs/en/universal.md) | Call any Notivane endpoint |
 | [Trigger](docs/en/trigger.md) | Receive webhook events |
 | [Troubleshooting](docs/en/troubleshooting.md) | Common errors |
 
