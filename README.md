@@ -92,6 +92,8 @@ The node returns the webhook `body`, `headers` and `query` for each request. The
 2. **Google Sheets**. read yesterday's campaign stats.
 3. **Notivane**. Message: Send Document, with the report URL as Document URL.
 
+An importable workflow is in [docs/examples/notivane-workflow.json](docs/examples/notivane-workflow.json): the Notivane Trigger passes the webhook payload to **Notivane**, which replies with Send Text to `{{ $json.body.chat_jid }}`.
+
 ## Documentation
 
 | Page | What it covers |
@@ -106,8 +108,8 @@ The node returns the webhook `body`, `headers` and `query` for each request. The
 
 ## API reference
 
-- API documentation: <https://github.com/whats360-api/whats360-api-docs>
-- Webhook guide: <https://github.com/whats360-api/whats360-webhooks>
+- API documentation: [whats360-api-docs](https://github.com/whats360-api/whats360-api-docs)
+- Webhook guide: [whats360-webhooks](https://github.com/whats360-api/whats360-webhooks)
 - Base URL: `https://whats360.live/api/v1`
 
 Every request sends the token as a query parameter, and most requests also send `instance_id`. Keep the token on the server: tokens in URLs can appear in logs.

@@ -1,13 +1,9 @@
 {
-  "name": "Notivane - send a WhatsApp message",
+  "name": "Notivane - reply to an incoming WhatsApp message",
   "nodes": [
     {
-      "parameters": {
-        "events": [
-          "message"
-        ]
-      },
-      "id": "11111111-1111-4111-8111-111111111111",
+      "parameters": {},
+      "id": "5d0c6b1e-8f2a-4c7b-9a3d-2e1f0c4b7a61",
       "name": "Notivane Trigger",
       "type": "n8n-nodes-notivane.notivaneTrigger",
       "typeVersion": 1,
@@ -19,16 +15,16 @@
     {
       "parameters": {
         "resource": "message",
-        "operation": "sendUniversal",
-        "recipient": "",
-        "body": "Hello from n8n"
+        "operation": "sendText",
+        "jid": "={{ $json.body.chat_jid }}",
+        "message": "Thanks for your message. Our team will reply shortly."
       },
-      "id": "22222222-2222-4222-8222-222222222222",
+      "id": "9b3f7a24-1c58-4d90-8e6a-7f2b5c9d0e13",
       "name": "Notivane",
       "type": "n8n-nodes-notivane.notivane",
       "typeVersion": 1,
       "position": [
-        220,
+        240,
         0
       ]
     }
@@ -46,6 +42,10 @@
       ]
     }
   },
-  "settings": {},
-  "pinData": {}
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
 }
