@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-notivane",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "n8n community node for Notivane: send WhatsApp messages, manage devices and receive WhatsApp events",
   "license": "MIT",
   "homepage": "https://whats360.live",
