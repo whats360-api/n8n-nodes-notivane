@@ -28,12 +28,6 @@
 
 ### Secret indicators
 
-Paths only, no values are stored in this repository.
-
 | Secret | Where it lives |
 | --- | --- |
-| npm account password | Vault entry `npm - Whats360`, field `password` |
-| npm recovery codes (5) | Vault entries `npm - Whats360 recovery code 1` to `npm - Whats360 recovery code 5`, field `password` |
-| npm publish token (granular, publish, bypass 2FA, expires 2026-12-22) | automation secret store, never committed |
-| GitHub write token used for commits | Vault entry `GitHub whats360-api token (Contents read+write)`, field `password` |
-| Notivane API access token (runtime credential) | Vault entry `Whats360 API token (whats360user)`, field `password` |
+| All secrets | Vault, outside the repo; no values or entry names are recorded here. |
